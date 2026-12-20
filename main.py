@@ -1,2 +1,2 @@
 import os,re
-i=os.getenv('MAKEFUN_INPUT_DIR','/input');o=os.getenv('MAKEFUN_OUTPUT_DIR','/output');f,=os.listdir(i);open(o+'/'+f[:-2]+'out','w').write(str(sum(map(int,re.findall('took=(\d+)ms',open(i+'/'+f).read())))))
+i,o=[os.getenv('MAKEFUN_'+x+'PUT_DIR','/'+x.lower()+'put')for x in('IN','OUT')];f,=os.listdir(i);open(o+'/'+f[:-2]+'out','w').write(str(sum(map(int,re.findall('took=(\d+)ms',open(i+'/'+f).read())))))
